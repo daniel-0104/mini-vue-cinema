@@ -7,8 +7,9 @@
         </div>
         <hr>
         <div>
-            <h6 class="text-center mb-3">Movie List</h6>
-            <div class="row">
+            <h6 class="text-center mb-3">Movie List ( {{ totalMovies }} )</h6>
+            <input type="text" v-model="searchMovie" class="form-control" placeholder="Search movie">
+            <div class="row mt-3">
                 <MovieCard v-for="movie in movies" :key="movie.id" :movie="movie"/>
             </div>
         </div>
@@ -17,7 +18,7 @@
 
 
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import MovieCard from './MovieCard.vue';
 
 const movies = ref([
@@ -39,5 +40,10 @@ const movies = ref([
         genre: 'Romance',
         year: 1997
     }
-])
+]);
+const searchMovie = ref('');
+
+const totalMovies = computed(()=>{
+    return movies.value.length;
+});
 </script>
