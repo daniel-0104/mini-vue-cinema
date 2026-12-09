@@ -8,9 +8,9 @@
         <hr>
         <div>
             <h6 class="text-center mb-3">Movie List ( {{ totalMovies }} )</h6>
-            <input type="text" v-model="searchMovie" class="form-control" placeholder="Search movie">
+            <input type="text" v-model="searchMovie" class="form-control" placeholder="Search movie ...">
             <div class="row mt-3">
-                <MovieCard v-for="movie in movies" :key="movie.id" :movie="movie"/>
+                <MovieCard v-for="movie in filterMovies" :key="movie.id" :movie="movie"/>
             </div>
         </div>
     </section>
@@ -18,32 +18,19 @@
 
 
 <script setup>
+import MovieCard from '@/components/Movie/MovieCard.vue';
+import { movies } from '@/data/movies';
 import { computed, ref } from 'vue'
-import MovieCard from './MovieCard.vue';
 
-const movies = ref([
-    {
-        id: 1,
-        title: 'Avengers: Endgame',
-        genre: 'Action',
-        year: 2019
-    },
-    {
-        id: 2,
-        title: 'The Conjuring',
-        genre: 'Horror',
-        year: 2013
-    },
-    {
-        id: 3,
-        title: 'Titanic',
-        genre: 'Romance',
-        year: 1997
-    }
-]);
 const searchMovie = ref('');
 
 const totalMovies = computed(()=>{
-    return movies.value.length;
+    return movies.length;
+});
+
+const filterMovies = computed(() => {
+    return movies.filter(movie => {
+        return movie.title.toLowerCase().includes(searchMovie.value.toLowerCase());
+    });
 });
 </script>
