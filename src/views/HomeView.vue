@@ -19,17 +19,19 @@
 
 <script setup>
 import MovieCard from '@/components/Movie/MovieCard.vue';
-import { movies } from '@/data/movies';
+import { useMovieStore } from '@/stores/movie';
+
 import { computed, ref } from 'vue'
 
 const searchMovie = ref('');
+const movieStore = useMovieStore();
 
 const totalMovies = computed(()=>{
-    return movies.length;
+    return movieStore.movies.length;
 });
 
 const filterMovies = computed(() => {
-    return movies.filter(movie => {
+    return movieStore.movies.filter(movie => {
         return movie.title.toLowerCase().includes(searchMovie.value.toLowerCase());
     });
 });

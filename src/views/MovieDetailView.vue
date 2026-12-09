@@ -19,10 +19,12 @@
 </template>
 
 <script setup>
-import { movies } from '@/data/movies';
+import { useMovieStore } from '@/stores/movie';
 import { useRoute } from 'vue-router';
 
 const route = useRoute();
-const movie = movies.find(item => item.id === Number(route.params.id));
+const movieStore = useMovieStore();
+
+const movie = movieStore.movies.find(item => item.id === Number(route.params.id));
 
 </script>
