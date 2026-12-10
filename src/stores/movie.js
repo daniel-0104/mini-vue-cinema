@@ -15,5 +15,16 @@ export const useMovieStore = defineStore('movie', () => {
         })
     }
 
-    return { movies , addMovie }
+    function updateMovie(updatedMovie){
+        const index = movies.value.findIndex(movie => movie.id === updatedMovie.id)
+        if(index !== -1){
+            movies.value[index] = updatedMovie
+        }
+    }
+
+    function deleteMovie(id){
+        movies.value = movies.value.filter(movie => movie.id !== id);
+    }
+
+    return { movies , addMovie , updateMovie , deleteMovie }
 });

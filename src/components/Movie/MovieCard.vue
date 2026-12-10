@@ -7,6 +7,8 @@
             <RouterLink :to="`/movies/${movie.id}`" class="btn btn-primary btn-sm">
                 View Detail
             </RouterLink>
+            <button @click="$emit('edit',movie)" class="btn btn-warning btn-sm ms-3">Edit</button>
+            <button @click="$emit('delete',movie.id)" class="btn btn-danger btn-sm ms-3">Delete</button>
         </div>
     </div>
 </template>
@@ -16,4 +18,5 @@ import { RouterLink } from 'vue-router';
 const props = defineProps({
     movie: Object
 })
+const emit = defineEmits(['edit', 'delete'])
 </script>
