@@ -1,5 +1,6 @@
 import HomeView from '@/views/HomeView.vue'
 import MovieDetailView from '@/views/MovieDetailView.vue'
+import MovieManagementView from '@/views/MovieManagementView.vue'
 import { createRouter, createWebHistory } from 'vue-router'
 
 const router = createRouter({
@@ -14,6 +15,11 @@ const router = createRouter({
       path: '/movies/:id',
       name: 'movie-detail',
       component: MovieDetailView
+    },
+    {
+      path: '/movie-management',
+      name: 'movie-management',
+      component: MovieManagementView
     }
   ],
 })
